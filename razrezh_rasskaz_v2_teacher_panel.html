@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разрежь рассказ — Бюро текстовых расследований</title>
+<style>
+:root{
+  --navy:#25334b; --navy2:#344b6a; --paper:#fffdf6; --ink:#31384a;
+  --pink:#f49abd; --pink2:#e96f9e; --cream:#fff3d6; --gold:#f3c969;
+  --green:#58b985; --red:#e96d6d; --yellow:#efb64f; --line:#dfd5bf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink)}
+body{
+  display:flex;justify-content:center;align-items:center;padding:14px;
+  background:radial-gradient(circle at 20% 15%,#536f96 0,transparent 28%),
+             linear-gradient(135deg,var(--navy2),var(--navy));
+}
+button,input,textarea{font:inherit}
+.app{
+  width:min(1240px,100%);aspect-ratio:16/9;min-height:680px;position:relative;
+  overflow:hidden;border-radius:30px;background:#eecb87;
+  box-shadow:0 24px 65px rgba(0,0,0,.35);padding:22px;
+}
+.app:before{
+  content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(92,54,25,.15) 0 2px,transparent 2px 14px);
+}
+.board{
+  position:relative;z-index:2;height:100%;display:grid;grid-template-columns:185px 1fr;gap:18px;
+}
+.mascot-card{
+  background:linear-gradient(#fff4fa,#ffe2ef);border:5px solid white;border-radius:28px;
+  box-shadow:0 12px 24px rgba(76,42,60,.22);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:14px;text-align:center;position:relative;
+}
+.badge{
+  position:absolute;top:12px;left:12px;background:var(--gold);border:3px solid white;
+  border-radius:999px;padding:7px 11px;font-weight:900;font-size:13px;transform:rotate(-5deg)
+}
+.panther{width:135px;height:260px;position:relative;margin-top:24px}
+.head{
+  position:absolute;top:16px;left:20px;width:96px;height:104px;background:var(--pink);
+  border:4px solid #713a56;border-radius:48% 48% 44% 44%;
+}
+.ear{position:absolute;top:-16px;width:32px;height:38px;background:var(--pink);border:4px solid #713a56;border-radius:60% 60% 30% 30%}
+.ear.left{left:3px;transform:rotate(-18deg)} .ear.right{right:3px;transform:rotate(18deg)}
+.ear:after{content:"";position:absolute;inset:8px;background:#f8bed3;border-radius:50%}
+.eye{position:absolute;top:34px;width:17px;height:24px;background:#fff;border:3px solid #713a56;border-radius:50%}
+.eye.left{left:21px}.eye.right{right:21px}
+.eye:after{content:"";position:absolute;width:7px;height:10px;background:#27334c;border-radius:50%;left:3px;top:6px}
+.muzzle{position:absolute;left:20px;bottom:13px;width:56px;height:34px;background:#ffd6e4;border:3px solid #713a56;border-radius:50%}
+.nose{position:absolute;left:39px;bottom:35px;width:18px;height:13px;background:#713a56;border-radius:50%}
+.smile{position:absolute;left:34px;bottom:16px;width:28px;height:12px;border-bottom:3px solid #713a56;border-radius:50%}
+.hat{
+  position:absolute;top:0;left:21px;width:93px;height:30px;background:#c88c58;border:4px solid #69472f;
+  border-radius:50% 50% 12px 12px;z-index:3
+}
+.hat:after{content:"";position:absolute;left:22px;top:-26px;width:48px;height:31px;background:#c88c58;border:4px solid #69472f;border-bottom:none;border-radius:18px 18px 0 0}
+.body{position:absolute;top:111px;left:34px;width:68px;height:106px;background:var(--pink);border:4px solid #713a56;border-radius:35px}
+.coat{position:absolute;top:118px;left:26px;width:84px;height:104px;background:#d2a06c;border:4px solid #69472f;border-radius:26px 26px 14px 14px}
+.coat:before{content:"";position:absolute;left:39px;top:0;height:100%;border-left:3px solid #8a5e3d}
+.coat:after{content:"";position:absolute;width:8px;height:8px;background:#69472f;border-radius:50%;left:34px;top:35px;box-shadow:0 24px #69472f}
+.arm{position:absolute;top:130px;width:24px;height:90px;background:var(--pink);border:4px solid #713a56;border-radius:20px}
+.arm.left{left:14px;transform:rotate(11deg)} .arm.right{right:12px;transform:rotate(-18deg)}
+.leg{position:absolute;top:210px;width:25px;height:50px;background:var(--pink);border:4px solid #713a56;border-radius:18px}
+.leg.left{left:38px}.leg.right{right:37px}
+.magnify{position:absolute;right:-7px;top:155px;width:39px;height:39px;border:7px solid #40516f;border-radius:50%;z-index:4}
+.magnify:after{content:"";position:absolute;width:36px;height:8px;background:#40516f;right:-28px;bottom:-14px;transform:rotate(45deg);border-radius:8px}
+.mascot-text{font-size:15px;line-height:1.3;font-weight:800;color:#714660;margin-top:4px}
+.case{
+  background:var(--paper);border-radius:26px;border:5px solid #fff;box-shadow:0 14px 30px rgba(64,44,30,.25);
+  padding:22px 28px 18px;display:flex;flex-direction:column;min-width:0;position:relative;
+}
+.case:before{content:"СЕКРЕТНОЕ ДЕЛО";position:absolute;right:26px;top:18px;color:#d55a65;border:4px solid #d55a65;border-radius:10px;padding:7px 12px;font-weight:900;letter-spacing:1px;transform:rotate(4deg);opacity:.85}
+.header{padding-right:205px}
+h1{margin:0;color:#c44f80;font-size:clamp(28px,3.3vw,49px);line-height:1}
+.subtitle{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:#59627a}
+.story{flex:1;overflow:auto;margin:13px 0 8px;padding-right:8px}
+.sentence{font-size:clamp(18px,1.85vw,27px);line-height:1.45;margin:0;padding:4px 7px;border-radius:9px}
+.cut-zone{height:33px;position:relative;cursor:pointer;border-radius:12px}
+.cut-zone:hover{background:#fff0f6}
+.cut-zone:before{content:"";position:absolute;left:12px;right:12px;top:50%;border-top:4px dashed transparent}
+.cut-zone:after{content:"✂";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.75);font-size:27px;background:var(--paper);padding:0 8px;opacity:0}
+.cut-zone:hover:after{opacity:.38}.cut-zone.selected:before{border-color:var(--pink2)}.cut-zone.selected:after{opacity:1;transform:translate(-50%,-50%)}
+.cut-zone.correct{background:#edf9f2}.cut-zone.correct:before{border-color:var(--green)}.cut-zone.correct:after{content:"✓";color:var(--green);font-weight:900;opacity:1}
+.cut-zone.wrong{background:#fff0f0}.cut-zone.wrong:before{border-color:var(--red)}.cut-zone.wrong:after{content:"✕";color:var(--red);font-weight:900;opacity:1}
+.cut-zone.missed{background:#fff7e7}.cut-zone.missed:before{border-color:var(--yellow)}.cut-zone.missed:after{content:"!";color:var(--yellow);font-weight:900;opacity:1}
+.footer{display:grid;grid-template-columns:1fr auto;gap:14px;border-top:3px dashed var(--line);padding-top:12px;align-items:center}
+.message{min-height:46px;background:#fff0c8;border:3px solid #ffe39a;border-radius:16px;padding:9px 13px;font-weight:900;font-size:clamp(14px,1.25vw,18px)}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.game-btn{
+  border:4px solid white;border-radius:18px;padding:11px 16px;cursor:pointer;font-weight:900;
+  box-shadow:0 6px 0 rgba(71,67,90,.18),0 10px 16px rgba(0,0,0,.15);transition:.15s
+}
+.game-btn:hover{transform:translateY(-2px)}.game-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(71,67,90,.18)}
+.hint{background:#ffd969;color:#665024}.reset{background:#b8d7f3;color:#314965}.check{background:#ef87b2;color:white}
+.teacher-open{
+  position:absolute;z-index:9;left:18px;bottom:18px;width:50px;height:50px;border:4px solid white;border-radius:50%;
+  background:#40516f;color:white;font-size:22px;cursor:pointer;box-shadow:0 8px 15px rgba(0,0,0,.25)
+}
+.overlay{position:absolute;z-index:20;inset:0;background:rgba(26,35,54,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.teacher-panel{
+  width:min(940px,100%);max-height:95%;overflow:auto;background:#fffdf7;border:6px solid white;border-radius:26px;
+  box-shadow:0 24px 55px rgba(0,0,0,.4);padding:22px
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.panel-head h2{margin:0;color:#c44f80;font-size:30px}.close{background:#e96d6d;color:white;border:none;border-radius:12px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-weight:900;color:#45506a}
+input,textarea{width:100%;border:3px solid #dce5f1;border-radius:14px;padding:11px;background:white;color:#30384d}
+textarea{min-height:140px;resize:vertical}
+.panel-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.panel-btn{border:none;border-radius:14px;padding:11px 15px;font-weight:900;cursor:pointer}
+.split{background:#b8d7f3}.clear{background:#f4d6a0}.create{background:#ef87b2;color:white}.save{background:#9dd8b6}.load{background:#d7c5ef}
+.preview{margin-top:16px;border-top:3px dashed #ddd1bb;padding-top:13px}
+.preview h3{margin:0 0 9px}
+.boundary-list{display:flex;flex-direction:column;gap:8px}
+.boundary{
+  display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:#fff3f8;border:2px solid #f4c8d9;border-radius:12px;padding:8px 10px
+}
+.boundary input{width:22px;height:22px}
+.small{font-size:13px;color:#697086}
+.toast{margin-top:10px;font-weight:900;color:#47745e;min-height:20px}
+@media(max-width:900px){
+ body{padding:0}.app{border-radius:0;aspect-ratio:auto;min-height:100vh;padding:10px}
+ .board{grid-template-columns:1fr}.mascot-card{display:none}.case{padding:18px}.case:before{position:static;align-self:flex-end;margin-bottom:8px}
+ .header{padding-right:0}.footer{grid-template-columns:1fr}.buttons{justify-content:stretch}.game-btn{flex:1}
+ .grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <button class="teacher-open" id="teacherOpen" title="Панель учителя">⚙</button>
+  <div class="board">
+    <aside class="mascot-card">
+      <div class="badge">ПОМОЩНИК</div>
+      <div class="panther" aria-label="Розовая пантера-детектив">
+        <div class="hat"></div>
+        <div class="head"><div class="ear left"></div><div class="ear right"></div><div class="eye left"></div><div class="eye right"></div><div class="muzzle"></div><div class="nose"></div><div class="smile"></div></div>
+        <div class="body"></div><div class="coat"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="magnify"></div>
+      </div>
+      <div class="mascot-text">Инспектор Пинки поможет найти границы смысловых частей.</div>
+    </aside>
+
+    <section class="case">
+      <header class="header">
+        <h1 id="gameTitle"></h1>
+        <p class="subtitle" id="gameInstruction"></p>
+      </header>
+      <div class="story" id="story"></div>
+      <footer class="footer">
+        <div class="message" id="message" aria-live="polite"></div>
+        <div class="buttons">
+          <button class="game-btn hint" id="hintBtn">💡 Подсказка</button>
+          <button class="game-btn reset" id="resetBtn">↻ Заново</button>
+          <button class="game-btn check" id="checkBtn">✓ Проверить</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <section class="teacher-panel">
+      <div class="panel-head">
+        <h2>Панель учителя</h2>
+        <button class="close" id="closePanel">×</button>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="titleInput">Название задания</label>
+          <input id="titleInput">
+        </div>
+        <div class="field">
+          <label for="hintInput">Подсказка</label>
+          <input id="hintInput">
+        </div>
+        <div class="field full">
+          <label for="instructionInput">Инструкция</label>
+          <input id="instructionInput">
+        </div>
+        <div class="field full">
+          <label for="textInput">Текст рассказа</label>
+          <textarea id="textInput" placeholder="Вставьте текст целиком."></textarea>
+          <div class="small">Автоматическое деление учитывает точки, вопросительные и восклицательные знаки.</div>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button class="panel-btn split" id="splitBtn">1. Разделить на предложения</button>
+        <button class="panel-btn clear" id="clearCutsBtn">Снять все отметки</button>
+        <button class="panel-btn create" id="createBtn">2. Создать задание</button>
+        <button class="panel-btn save" id="saveBtn">Сохранить настройки</button>
+        <button class="panel-btn load" id="loadBtn">Загрузить сохранённое</button>
+      </div>
+      <div class="preview">
+        <h3>Отметьте правильные границы</h3>
+        <div class="small">Поставьте галочку после предложения, если там начинается новая смысловая часть.</div>
+        <div class="boundary-list" id="boundaryList"></div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+let gameData={
+ title:"Разрежь рассказ",
+ instruction:"Прочитай текст. Нажми между предложениями там, где начинается новая смысловая часть.",
+ startMessage:"Выбери места для разрезов и нажми «Проверить».",
+ hint:"Подумай, где меняется событие, место, время или главная мысль.",
+ sentences:[
+  "Однажды утром Миша вышел во двор.",
+  "Он увидел под деревом маленького щенка.",
+  "Щенок дрожал от холода.",
+  "Миша отнёс его домой.",
+  "Мама разрешила оставить щенка.",
+  "Так у Миши появился новый друг."
+ ],
+ correctCuts:[1,4]
+};
+let locked=false, editorSentences=[];
+const $=id=>document.getElementById(id);
+function render(){
+ $("gameTitle").textContent=gameData.title;
+ $("gameInstruction").textContent=gameData.instruction;
+ $("message").textContent=gameData.startMessage;
+ $("story").innerHTML=""; locked=false;
+ gameData.sentences.forEach((text,i)=>{
+  const p=document.createElement("p");p.className="sentence";p.textContent=text;$("story").appendChild(p);
+  if(i<gameData.sentences.length-1){
+   const z=document.createElement("div");z.className="cut-zone";z.dataset.cutAfter=i+1;z.tabIndex=0;
+   const toggle=()=>{if(!locked)z.classList.toggle("selected")};
+   z.onclick=toggle;z.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
+   $("story").appendChild(z);
+  }
+ });
+}
+function check(){
+ const zones=[...document.querySelectorAll(".cut-zone")];
+ const selected=zones.filter(z=>z.classList.contains("selected")).map(z=>+z.dataset.cutAfter);
+ let score=0;
+ zones.forEach(z=>{
+  z.classList.remove("correct","wrong","missed");
+  const n=+z.dataset.cutAfter,s=selected.includes(n),c=gameData.correctCuts.includes(n);
+  if(s&&c){z.classList.add("correct");score++}else if(s&&!c)z.classList.add("wrong");else if(!s&&c)z.classList.add("missed");
+ });
+ locked=true;
+ $("message").textContent=(score===gameData.correctCuts.length&&selected.length===gameData.correctCuts.length)
+ ?`Расследование завершено! Все границы найдены: ${score} из ${gameData.correctCuts.length}.`
+ :`Правильно: ${score} из ${gameData.correctCuts.length}. Зелёный — верно, красный — лишнее, жёлтый — пропущено.`;
+}
+function splitText(text){
+ const clean=text.replace(/\s+/g," ").trim();
+ if(!clean)return[];
+ const found=clean.match(/[^.!?…]+(?:[.!?…]+(?:["»”']+)?|$)/g)||[clean];
+ return found.map(s=>s.trim()).filter(Boolean);
+}
+function fillEditor(){
+ $("titleInput").value=gameData.title;$("instructionInput").value=gameData.instruction;$("hintInput").value=gameData.hint;
+ $("textInput").value=gameData.sentences.join(" ");
+ editorSentences=[...gameData.sentences];renderBoundaryList(gameData.correctCuts);
+}
+function renderBoundaryList(selectedCuts=[]){
+ const box=$("boundaryList");box.innerHTML="";
+ if(editorSentences.length<2){box.innerHTML='<div class="small">Сначала вставьте текст и нажмите «Разделить на предложения».</div>';return}
+ editorSentences.slice(0,-1).forEach((s,i)=>{
+  const row=document.createElement("label");row.className="boundary";
+  const cb=document.createElement("input");cb.type="checkbox";cb.value=i+1;cb.checked=selectedCuts.includes(i+1);
+  const txt=document.createElement("span");txt.textContent=`После ${i+1}-го предложения: ${s}`;
+  row.append(cb,txt);box.appendChild(row);
+ });
+}
+$("checkBtn").onclick=check;$("resetBtn").onclick=render;$("hintBtn").onclick=()=>{$("message").textContent=gameData.hint};
+$("teacherOpen").onclick=()=>{$("overlay").classList.add("show");fillEditor()};
+$("closePanel").onclick=()=>$("overlay").classList.remove("show");
+$("overlay").onclick=e=>{if(e.target===$("overlay"))$("overlay").classList.remove("show")};
+$("splitBtn").onclick=()=>{
+ editorSentences=splitText($("textInput").value);renderBoundaryList([]);
+ $("toast").textContent=editorSentences.length?`Найдено предложений: ${editorSentences.length}. Теперь отметьте правильные границы.`:"Не удалось найти предложения.";
+};
+$("clearCutsBtn").onclick=()=>{document.querySelectorAll("#boundaryList input").forEach(c=>c.checked=false);$("toast").textContent="Все отметки сняты."};
+$("createBtn").onclick=()=>{
+ if(editorSentences.length<2){editorSentences=splitText($("textInput").value)}
+ const cuts=[...document.querySelectorAll("#boundaryList input:checked")].map(c=>+c.value);
+ if(editorSentences.length<2){$("toast").textContent="Нужно минимум два предложения.";return}
+ gameData={...gameData,title:$("titleInput").value.trim()||"Разрежь рассказ",instruction:$("instructionInput").value.trim()||gameData.instruction,
+ hint:$("hintInput").value.trim()||gameData.hint,sentences:[...editorSentences],correctCuts:cuts};
+ render();$("overlay").classList.remove("show");
+};
+$("saveBtn").onclick=()=>{
+ const cuts=[...document.querySelectorAll("#boundaryList input:checked")].map(c=>+c.value);
+ const data={title:$("titleInput").value,instruction:$("instructionInput").value,hint:$("hintInput").value,
+ sentences:editorSentences.length?editorSentences:splitText($("textInput").value),correctCuts:cuts};
+ localStorage.setItem("cutStoryTeacherData",JSON.stringify(data));$("toast").textContent="Настройки сохранены в этом браузере.";
+};
+$("loadBtn").onclick=()=>{
+ const raw=localStorage.getItem("cutStoryTeacherData");if(!raw){$("toast").textContent="Сохранённых настроек пока нет.";return}
+ const d=JSON.parse(raw);$("titleInput").value=d.title||"";$("instructionInput").value=d.instruction||"";$("hintInput").value=d.hint||"";
+ editorSentences=d.sentences||[];$("textInput").value=editorSentences.join(" ");renderBoundaryList(d.correctCuts||[]);$("toast").textContent="Настройки загружены.";
+};
+render();
+</script>
+</body>
+</html>
